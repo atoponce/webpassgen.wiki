@@ -52,20 +52,41 @@ The is another generator that is strictly for entertainment value only. As I say
 The [PGP word list](https://en.wikipedia.org/wiki/PGP_word_list) was created to make reading hexadecimal strings easier and phonetically unambiguous. It comprises of exactly 256 words providing exactly 8-bits of entropy per word. This generator works well in noisy environments, such as server rooms, where passwords need to be spoken from one person to another to enter into a physical terminal.
 
 ### Rockyou
+In 2009, the RockYou company experienced a data breach where over 3[2 million user accounts and passwords](https://wiki.skullsecurity.org/Passwords#Leaked_passwords) were leaked to the Internet. I took the top 7,776 most commonly used RockYou passwords from that data breach to compile a word list for passphrases. This list is used solely as an educational tool to show that even though the list is made up of exposed passwords, secure passphrases can still be created from it. Each word provides about 12.9248-bits of entropy.
+
 ### Simpsons
+[This is a list of 5,000 words](https://github.com/PeerioTechnologies/peerio-web-passphrase-generator/blob/master/src/dict/simpsons.txt), providing about 12.2877-bits of entropy per word. The goal of this generator is also educational to show that any source of words can be used for a password generator, include a television series of episodes. However, because this list contains the most commonly spoken 5k words from the Simpson's episodes, a good balance of verbs, nouns, adjectives, etc. are supplied. As such, the generated passphrases seem to be easier to read, and less noun-heavy than the Diceware or EFF word lists. These passphrases may just be the easiest to recall.
+
 ### Trump
+This generator was initially built for entertainment purposes, but ended up having the advantage of providing a good balanced passphrase of nouns, verbs, adjectives, etc. much like the Simpson's generator. As such, these passphrases may be easier to recall, because they are more likely to read as valid sentences than the Diceware or EFF generators. This list is pulled from [Donald J. Trump's Twitter account](https://twitter.com/realDonaldTrump). The list is always growing, currently at 5,186 words providing about 12.3404-bits of entropy per word.
 
 ## Pseudowords
+The pseudowords generator is a cross between unreadable/unpronounceable random strings and memorable passphrases. They are pronounceable, even if the words themselves are gibberish. They are generally shorter in practice than passphrases, and longer than pure random strings. The generators are here to show what you can do with random pronounceable strings.
+
 ### Bubble Babble
+[Bubble Babble is a hexadecimal encoder](http://www.wiki.yak.net/589), with builtin checksumming, initially created Antti Huima, and implemented in the original proprietary SSH tool (not the one by the OpenSSH developers). Part of the specification is that every encoded string begins and ends with "x". However, rather than encode data from the RNG, it is randomly generating 5-characters words in the syntax of "<consonant><vowel><consonant><vowel><consonant>". As such, each 5-character word, except for the end points, provides 21*5*21*5*21=231,525 unique combinations, or about 17.8208-bits of entropy. The end points are in the syntax of "x<vowel><consonant><vowel><consonant>" or "<consonant><vowel><consonant><vowel>x, which is about 21*5*21*5=11,025 unique combinations, or about 13.4285-bits of entropy.
+
 ### Secret Ninja
+This generator comes from a [static character-to-string assignment](http://ninjaname.net/) that produces pronounceable Asian-styled words. As such, there are only 26 assignments, providing about 4.7004-bits of entropy per string. There are three strings concatenated together per hyphenated word.
+
 ### Cosby Bebop
+I was watching [this YouTube video with Bill Cosby and Stewie](https://www.youtube.com/watch?v=f8uwhgFkTEE) from Family Guy, and about half-way through the skit, Bill Cosby starts using made-up words as part of his routine. I've seen other skits by comedians where they use made-up words to characterize Bill Cosby, so I figured I would create a list of these words, and see how they fell out. There are 32 unique words, providing exactly 5-bits of entropy per word. Unlike the Bubble Babble and Secret Ninja generators, this generator uses both uppercase and lowercase Latin characters.
+
 ### Korean K-pop
+In following with the Bill Cosby Bebop generator, I created a Korean "K-pop" generator that used the 64-most common male and female Korean names, providing exactly 6-bits of entropy per name. I got the list of names from various sites listing common male and female Korean names.
 
 ## Random
-* Base-94
-* Base-64
-* Base-32
-* Base-16
-* Base-10
+These are random strings provided as a last resort for sites or accounting software that have very restrictive password requirements. These passwords will be some of the shortest generated while meeting the same minimum entropy requirement. Because these passwords are not memorable, they should be absolutely stored in a password manager (you should be using one anyway).
+
+* **Base-94**- Uses all graphical U.S. ASCII characters (does not include horizontal space). Each character provides about 6.5546-bits of entropy. This password will contain ambiguous characters.
+* **Base-64**- Uses all digits, lowercase and uppercase Latin characters, and the "+" and "/". Each character provides exactly 6-bits of entropy. This password will contain ambiguous characters.
+* **Base-32**- Uses the characters defined in [RFC 4648](https://tools.ietf.org/html/rfc4648), which strives to use an unambiguous character set. Each character provides exactly 5-bits of entropy.
+* **Base-16**- Uses all digits and lowercase characters "a" through "f". Each character provides exactly 4-bits of entropy. This password will contain fully unambiguous characters.
+* **Base-10**- Uses strictly the digits "0" through "9". This is mostly useful for PINs or other applications where only digits are required. Each digits provides about 3.3219-bits of entropy. This password will contain fully unambiguous characters.
 
 ## Emoji
+With the rise of Unicode and the UTF-8 standard, and the near ubiquitous popularity of smartphones and mobile devices, having access to non-Latin character sets is becoming easier and easier. As such, password forms are more likely supporting UTF-8 on input to allow Cyrillic, Coptic, Arabic, and East Asian ideographs. So, if Unicode is vastly becoming the norm, why not take advantage of it while having a little fun?
+
+This generator uses the emoji character sets provided by [Google's Noto Emoji fonts](https://www.google.com/get/noto/#emoji-zsye), as that makes it easy for me to support the font in CSS 3, allowing every browser that supports CSS 3 to take advantage of the font and render the glyphs in a standard fashion. The license is also open so that I can redistribute the font without paying royalties, and others can do the same.
+
+I opted for the black-and-white font, as opposed to the color font, to stay consistent with the look and feel of the other generators. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
