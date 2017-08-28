@@ -94,30 +94,63 @@ This generator uses the emoji character sets provided by [Google's Noto Emoji fo
 I opted for the black-and-white font, as opposed to the color font, to stay consistent with the look and feel of the other generators. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
 
 ## Password and Passphrase Usability Table
-This table shows the different properties each password has and where some passwords will work better than others.
+This table shows the different properties each password has and where some passwords will work better than others. In order to get the table to fit on the Github page width, I needed to remove the column and row titles, and substitute them for variable assignments. They are as follows:
 
-| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length |
-| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:-----------:|
-| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31  |
-| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30  |
-| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |      varies |
-| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38  |
-| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48  |
-| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58  |
-| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44  |
-| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38  |
-| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38  |
-| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68  |
-| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47  |
-| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41  |
-| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45  |
-| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39    |
-| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44    |
-| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60    |
-| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46    |
-| Base-94            |    ✔    |              |        |                |                      |                      |         |       12    |
-| Base-64            |    ✔    |              |        |                |                      |                      |         |       13    |
-| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15    |
-| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19    |
-| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23    |
-| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9     |
+1. Diceware (English)
+2. Diceware (Beale)
+3. Diceware (Other)
+4. EFF (Short)
+5. EFF (Long)
+6. EFF (Distant)
+7. Bitcoin
+8. Elvish
+9. Klingon
+10. PGP
+11. RockYou
+12. Simpsons
+13. Trump
+14. Bubble Babble
+15. Secret Ninja
+16. Cosby Bebop
+17. Korean K-pop
+18. Base-94
+19. Base-64
+20. Base-32
+21. Base-16
+22. Base-10
+23. Emoji
+
+A. Obscure words
+B. Less obscure words
+C. Common words
+D. Non-English language support
+E. Verbally unambiguous
+F. Visually unambiguous
+G. Requires Unicode
+H. Average length (un-hyphenated)
+
+| Gen | A | B | C | D | E | F | G |  H  |
+|:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:---:|
+| 1   | ✔️ |   |   |   |   |   |   | 26  |
+| 2   |   | ✔️ |   |   |   |   |   | 25  |
+| 3   |   | ✔️ | ✔️ | ✔️ |   |   | ✔ | var |
+| 4   |   |   | ✔️ |   | ✔ |   |   | 32  |
+| 5   |   |   | ✔️ |   | ✔ |   |   | 42  |
+| 6   |   |   | ✔️ |   | ✔ |   |   | 52  |
+| 7   |   |   | ✔ |   | ✔ |   |   | 38  |
+| 8   |   |   |   | ✔ |   |   | ✔ | 32  |
+| 9   |   |   |   | ✔ |   |   |   | 32  |
+| 10  |   |   | ✔ |   | ✔ |   |   | 61  |
+| 11  | ✔ |   |   |   |   |   |   | 43  |
+| 12  |   | ✔ |   |   |   |   |   | 36  |
+| 13  |   |   | ✔ |   |   |   |   | 40  |
+| 14  | ✔ |   |   |   |   | ✔ |   | 39  |
+| 15  | ✔ |   |   |   |   | ✔ |   | 44  |
+| 16  | ✔ |   |   |   |   | ✔ |   | 60  |
+| 17  | ✔ |   |   |   |   | ✔ |   | 46  |
+| 18  | ✔ |   |   |   |   |   |   | 12  |
+| 19  | ✔ |   |   |   |   |   |   | 13  |
+| 20  | ✔ |   |   |   |   | ✔ |   | 15  |
+| 21  | ✔ |   |   |   |   | ✔ |   | 19  |
+| 22  | ✔ |   |   |   |   | ✔ |   | 23  |
+| 23  | ✔ |   |   |   |   |   | ✔ | 9   |
