@@ -4,7 +4,7 @@ I set out to create the most extensive password generator out there, covering ev
 This table shows the different properties each password has and where some passwords will work better than others.
 
 | Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length (70-bits) |
-| ------------------ |:-------:|:------------:|:------:|:--------------:|+--------------------:|:--------------------:|:-------:|:---------------------:|
+| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:---------------------:|
 | Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31 chars.     |
 | Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30 chars.     |
 | Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |         varies        |
