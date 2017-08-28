@@ -3,31 +3,31 @@ I set out to create the most extensive password generator out there, covering ev
 
 This table shows the different properties each password has and where some passwords will work better than others.
 
-| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length (70-bits) |
-| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:---------------------:|
-| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31 chars.     |
-| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30 chars.     |
-| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |         varies        |
-| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38 chars.     |
-| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48 chars.     |
-| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58 chars.     |
-| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44 chars.     |
-| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38 chars.     |
-| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38 chars.     |
-| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68 chars.     |
-| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47 chars.     |
-| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41 chars.     |
-| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45 chars.     |
-| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39 chars.       |
-| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44 chars.       |
-| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60 chars.       |
-| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46 chars.       |
-| Base-94            |    ✔    |              |        |                |                      |                      |         |       12 chars.       |
-| Base-64            |    ✔    |              |        |                |                      |                      |         |       13 chars.       |
-| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15 chars.       |
-| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19 chars.       |
-| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23 chars.       |
-| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9 chars.        |
+| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length |
+| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:-----------:|
+| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31  |
+| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30  |
+| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |      varies |
+| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38  |
+| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48  |
+| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58  |
+| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44  |
+| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38  |
+| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38  |
+| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68  |
+| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47  |
+| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41  |
+| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45  |
+| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39    |
+| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44    |
+| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60    |
+| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46    |
+| Base-94            |    ✔    |              |        |                |                      |                      |         |       12    |
+| Base-64            |    ✔    |              |        |                |                      |                      |         |       13    |
+| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15    |
+| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19    |
+| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23    |
+| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9     |
 
 # Passphrases
 ## Diceware
