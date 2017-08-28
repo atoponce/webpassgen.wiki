@@ -1,35 +1,6 @@
 # Password and Passphrase Generator Motivations
 I set out to create the most extensive password generator out there, covering every possible situation while providing a clean UX without a lot of options, knobs, and buttons to confuse the user, and make the passwords less secure.
 
-This table shows the different properties each password has and where some passwords will work better than others.
-
-| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length |
-| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:-----------:|
-| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31  |
-| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30  |
-| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |      varies |
-| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38  |
-| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48  |
-| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58  |
-| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44  |
-| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38  |
-| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38  |
-| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68  |
-| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47  |
-| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41  |
-| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45  |
-| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39    |
-| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44    |
-| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60    |
-| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46    |
-| Base-94            |    ✔    |              |        |                |                      |                      |         |       12    |
-| Base-64            |    ✔    |              |        |                |                      |                      |         |       13    |
-| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15    |
-| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19    |
-| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23    |
-| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9     |
-
-# Passphrases
 ## Diceware
 This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of Aug 25, 2017, the support list is as follows:
 
@@ -121,3 +92,32 @@ With the rise of Unicode and the UTF-8 standard, and the near ubiquitous popular
 This generator uses the emoji character sets provided by [Google's Noto Emoji fonts](https://www.google.com/get/noto/#emoji-zsye), as that makes it easy for me to support the font in CSS 3, allowing every browser that supports CSS 3 to take advantage of the font and render the glyphs in a standard fashion. The license is also open so that I can redistribute the font without paying royalties, and others can do the same.
 
 I opted for the black-and-white font, as opposed to the color font, to stay consistent with the look and feel of the other generators. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
+
+## Password and Passphrase Usability Table
+This table shows the different properties each password has and where some passwords will work better than others.
+
+| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length |
+| ------------------ |:-------:|:------------:|:------:|:--------------:|:--------------------:|:--------------------:|:-------:|:-----------:|
+| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31  |
+| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30  |
+| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |      varies |
+| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38  |
+| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48  |
+| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58  |
+| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44  |
+| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38  |
+| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38  |
+| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68  |
+| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47  |
+| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41  |
+| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45  |
+| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39    |
+| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44    |
+| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60    |
+| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46    |
+| Base-94            |    ✔    |              |        |                |                      |                      |         |       12    |
+| Base-64            |    ✔    |              |        |                |                      |                      |         |       13    |
+| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15    |
+| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19    |
+| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23    |
+| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9     |
