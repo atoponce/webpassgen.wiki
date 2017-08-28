@@ -96,6 +96,9 @@ I opted for the black-and-white font, as opposed to the color font, to stay cons
 ## Password and Passphrase Usability Table
 This table shows the different properties each password has and where some passwords will work better than others. In order to get the table to fit on the Github page width, I needed to remove the column and row titles, and substitute them for variable assignments. They are as follows:
 
+<table>
+<tr>
+<td>
 1. Diceware (English)
 2. Diceware (Beale)
 3. Diceware (Other)
@@ -119,7 +122,8 @@ This table shows the different properties each password has and where some passw
 21. Base-16
 22. Base-10
 23. Emoji
-
+</td>
+<td>
 <ol type="A">
     <li>Obscure words</li>
     <li>Less obscure words</li>
@@ -130,7 +134,8 @@ This table shows the different properties each password has and where some passw
     <li>Requires Unicode</li>
     <li>Average length (un-hyphenated)</li>
 </ol>
-
+</td>
+<td>
 | Gen | A | B | C | D | E | F | G |  H  |
 |:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:---:|
 | 1   | ✔️ |   |   |   |   |   |   | 26  |
@@ -156,3 +161,6 @@ This table shows the different properties each password has and where some passw
 | 21  | ✔ |   |   |   |   | ✔ |   | 19  |
 | 22  | ✔ |   |   |   |   | ✔ |   | 23  |
 | 23  | ✔ |   |   |   |   |   | ✔ | 9   |
+</td>
+</tr>
+</table>
