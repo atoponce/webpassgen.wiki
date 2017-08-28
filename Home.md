@@ -1,3 +1,34 @@
+# Password and Passphrase Generator Motivations
+I set out to create the most extensive password generator out there, covering every possible situation while providing a clean UX without a lot of options, knobs, and buttons to confuse the user, and make the passwords less secure.
+
+This table shows the different properties each password has and where some passwords will work better than others.
+
+| Generator          | Obscure | Less obscure | Common | Multi-language | Verbally Unambiguous | Visually Unambiguous | Unicode | Avg. Length (70-bits) |
+| ------------------ |:-------:|:------------:|:------:|:--------------:|+--------------------:|:--------------------:|:-------:|:---------------------:|
+| Diceware (English) |    ✔️    |              |        |                |                      |                      |         |      26-31 chars.     |
+| Diceware (Beale)   |         |       ✔️      |        |                |                      |                      |         |      25-30 chars.     |
+| Diceware (Other)   |         |       ✔️      |    ✔️   |        ✔️       |                      |                      |    ✔    |         varies        |
+| EFF (Short)        |         |              |    ✔️   |                |           ✔          |                      |         |      32-38 chars.     |
+| EFF (Long)         |         |              |    ✔️   |                |           ✔          |                      |         |      42-48 chars.     |
+| EFF (Distant)      |         |              |    ✔️   |                |           ✔          |                      |         |      52-58 chars.     |
+| Bitcoin            |         |              |    ✔   |                |           ✔          |                      |         |      38-44 chars.     |
+| Elvish             |         |              |        |        ✔       |                      |                      |    ✔    |      32-38 chars.     |
+| Klingon            |         |              |        |        ✔       |                      |                      |         |      32-38 chars.     |
+| PGP                |         |              |    ✔   |                |           ✔          |                      |         |      61-68 chars.     |
+| RockYou            |    ✔    |              |        |                |                      |                      |         |      43-47 chars.     |
+| Simpsons           |         |       ✔      |        |                |                      |                      |         |      36-41 chars.     |
+| Trump              |         |              |    ✔   |                |                      |                      |         |      40-45 chars.     |
+| Bubble Babble      |    ✔    |              |        |                |                      |          ✔           |         |       39 chars.       |
+| Secret Ninja       |    ✔    |              |        |                |                      |          ✔           |         |       44 chars.       |
+| Cosby Bebop        |    ✔    |              |        |                |                      |          ✔           |         |       60 chars.       |
+| Korean K-pop       |    ✔    |              |        |                |                      |          ✔           |         |       46 chars.       |
+| Base-94            |    ✔    |              |        |                |                      |                      |         |       12 chars.       |
+| Base-64            |    ✔    |              |        |                |                      |                      |         |       13 chars.       |
+| Base-32            |    ✔    |              |        |                |                      |          ✔           |         |       15 chars.       |
+| Base-16            |    ✔    |              |        |                |                      |          ✔           |         |       19 chars.       |
+| Base-10            |    ✔    |              |        |                |                      |          ✔           |         |       23 chars.       |
+| Emoji              |    ✔    |              |        |                |                      |                      |    ✔    |       9 chars.        |
+
 # Passphrases
 ## Diceware
 This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of Aug 25, 2017, the support list is as follows:
