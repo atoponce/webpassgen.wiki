@@ -120,14 +120,17 @@ This table shows the different properties each password has and where some passw
 22. Base-10
 23. Emoji
 
-A. Obscure words
-B. Less obscure words
-C. Common words
-D. Non-English language support
-E. Verbally unambiguous
-F. Visually unambiguous
-G. Requires Unicode
-H. Average length (un-hyphenated)
+<ol type="A">
+    <li>Obscure words</li>
+    <li>Less obscure words</li>
+    <li>Common words</li>
+    <li>Non-English language support</li>
+    <li>Verbally unambiguous</li>
+    <li>Visually unambiguous</li>
+    <li>Requires Unicode</li>
+    <li>Average length (un-hyphenated)</li>
+</ol>
+
 
 | Gen | A | B | C | D | E | F | G |  H  |
 |:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:---:|
