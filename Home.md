@@ -2,32 +2,33 @@
 I set out to create the most extensive password generator out there, covering every possible situation while providing a clean UX without a lot of options, knobs, and buttons to confuse the user, and make the passwords less secure.
 
 ## Diceware
-This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of Aug 25, 2017, the support list is as follows:
+This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of Oct 26, 2017, the support list is as follows:
 
-* Basque (Euskara)
-* Alan Beale
-* Bulgarian (May contain errors- OCR scan from images in PDF)
-* Catalan (UTF-8)
-* Chinese (Non-Wubi list) 
-* Czech
-* Danish
-* Dutch
-* English (the original list- Default)
-* Esperanto
-* Finnish
-* French
-* German
-* Italian
-* Japanese (Romaji)
-* Maori
-* Norwegian
-* Polish
-* Portuguese
-* Russian
-* Slovenian
-* Spanish
-* Swedish
-* Turkish
+* BG - Bulgarian (May contain errors- OCR scan from images in PDF)
+* CA - Catalan (UTF-8)
+* CN - Chinese (Non-Wubi list) 
+* CZ - Czech
+* DA - Danish
+* DE - German
+* EN - English (the original list- Default)
+* EN - Alan Beale's alternate list
+* EO - Esperanto
+* ES - Spanish
+* EU - Basque (Euskara)
+* FI - Finnish
+* FR - French
+* HU - Hungarian
+* IT - Italian
+* JP - Japanese (Romaji)
+* MI - Maori
+* NL - Dutch
+* NO - Norwegian
+* PL - Polish
+* PT - Portuguese
+* RU - Russian
+* SL - Slovenian
+* SV - Swedish
+* TR - Turkish
 
 ## EFF
 In the middle of 2016, the Electronic Frontier Foundation [created their own Diceware lists](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) that use more frequently used English words that are easier to remember and type than the original Diceware word list.
@@ -38,11 +39,29 @@ They created three word lists:
 * **The short list** (Default)- A shorter word list with 1,296 entries to be used with 4 fair six-sided dice. Each word has a maximum length of 5 characters. Each word provides about 10.3399-bits of entropy.
 * **The distant list**- Another short word list of 1,296 entries, but each word has a minimum [edit distance](https://en.wikipedia.org/wiki/Edit_distance) of three. Each word provides about 10.3399-bits of entropy.
 
+## Bitcoin (English)
+The [Bitcoin word list](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md) is designed to be a mnemonic code or sentence for [generating deterministic Bitcoin wallets](https://bitcoinbips.org/bip/bip-0039). The list provides 2,048 words which provides exactly 11-bits of entropy per word. The English word list has an edit distance of 4 characters, making it possible for automation systems to autocomplete the words after the first four characters have been typed. The words are also verbally unambiguous, making it desirable for passwords spoken in noisy environments, such as server rooms.
+
+As of Aug 9, 2017, the supported list is as follows:
+
+* English (default)
+* Japanese (Hiragana)
+* Korean (Hangul)
+* Spanish
+* Chinese (Simplified)
+* Chinese (Traditional)
+* French
+* Italian
+
 ## Alternate
 This is a personal collection of lists of miscellaneous word lists of varying size and purposes for each list. The current list is as follows:
 
-### Bitcoin (English)
-The [Bitcoin word list](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md) is designed to be a mnemonic code or sentence for [generating deterministic Bitcoin wallets](https://bitcoinbips.org/bip/bip-0039). The list provides 2,048 words which provides exactly 11-bits of entropy per word. As more languages are added to the proposal, some of which are not available in Diceware, I may consider making this its own generator box. The English word list has an edit distance of 4 characters, making it possible for automation systems to autocomplete the words after the first four characters have been typed. The words are also verbally unambiguous, making it desirable for passwords spoken in noisy environments, such as server rooms.
+### Colors
+New "Colors" generator, using color names for the passphrase. Each color name is styled with the foreground color for that name. If the color is too light (based on a luminosity threshold), the word is outlined to make it easier for viewing. It's still ASCII text, so it can be copied to your clipboard. The colors names have come from Wikipedia, W3C, X11, and "Name That Generator" ntg.js.
+
+People struggle recalling passwords and passphrases, so using color names colored with the name of that color may help in recalling the passphrase. If you can remember the color itself, maybe that will help in remembering the name of that color, and as an extension, remembering the whole passphrase. Those with synethesia may especially benefit.
+
+There are 1,029 unique colors in the word list, providing about 10-bits of entropy per word.
 
 ### Elvish
 This generator is for entertainment value only. The word list consists of 7,776 words, making it suitable for Diceware, and provides about 12.9248-bits of entropy per word. However, because the generator is strictly electronic, and I haven't assigned dice roll values to each word, I may bump this up to 8,192 words providing exactly 13-bits of entropy per word. The word list was built from the [Eldamo lexicon](http://eldamo.org/index.html).
@@ -81,78 +100,26 @@ In following with the Bill Cosby Bebop generator, I created a Korean "K-pop" gen
 These are random strings provided as a last resort for sites or accounting software that have very restrictive password requirements. These passwords will be some of the shortest generated while meeting the same minimum entropy requirement. Because these passwords are not memorable, they should be absolutely stored in a password manager (you should be using one anyway).
 
 * **Base-94**- Uses all graphical U.S. ASCII characters (does not include horizontal space). Each character provides about 6.5546-bits of entropy. This password will contain ambiguous characters.
-* **Base-64**- Uses all digits, lowercase and uppercase Latin characters, and the "+" and "/". Each character provides exactly 6-bits of entropy. This password will contain ambiguous characters.
+* **Base-85**- This is also defined as [Ascii85](https://en.wikipedia.org/wiki/Ascii85). Each character provides about 6.4094-bits of entropy. This password will contain ambiguous characters.
+* **Base-64 (+/)**- Uses all digits, lowercase, and uppercase Latin characters, and the "+" and "/". Each character provides exactly 6-bits of entropy. This password will contain ambiguous characters.
+* **Base-64 (-_)**- Same as above, but uses "-_" instead of "+/". This is URL-safe and filename-safe, meaning that any character in this generator can be safely used in URLs as well filenames.
+* **Base-62**- Uses all digits, lowercase, and uppercase Latin characters. Each character provides about 5.9542-bits of entropy. This password will contain ambiguous characters. This password is also probably the "safest" complex password in terms if input validation on web forms.
+* **Base-58**- Uses the same encoding for Bitcoin addresses. Uses base-64 encoding, but excludes the `IOl0+/` characters. Each character provides about 5.8580-bits of entropy. This password might contain ambiguous characters depending on the user.
+* **Base-52**- Uses only uppercase and lowercase Latin characters. Each character provides about 5.7004-bits of entropy. This password will contain ambiguous characters.
+* **Base-36**- Uses only digits and lowercase Latin characters. Each character provides about 5.1699-bits of entropy. This password will contain ambiguous characters.
 * **Base-32**- Uses the characters defined in [RFC 4648](https://tools.ietf.org/html/rfc4648), which strives to use an unambiguous character set. Each character provides exactly 5-bits of entropy.
+* **Base-26**- Uses lowercase Latin characters only. Each character provides about 4.7004-bits of entropy. This password might contain ambiguous characters if you struggle with "i" "l" and "j" or "u" and "v".
 * **Base-16**- Uses all digits and lowercase characters "a" through "f". Each character provides exactly 4-bits of entropy. This password will contain fully unambiguous characters.
 * **Base-10**- Uses strictly the digits "0" through "9". This is mostly useful for PINs or other applications where only digits are required. Each digits provides about 3.3219-bits of entropy. This password will contain fully unambiguous characters.
+* **Base-8**- Uses digits from 0 through 7. Each digit provides exactly 3-bits of entropy. This password will contain fully unambiguous characters.
+* **Base-2**- Uses only digits 0 and 1. Useful for random binary strings in examples or documentation. Each digit provides exactly 1-bit of entropy. This password will contain fully unambiguous characters.
+* **Coin Flips**- An alternate base-2 system with "T" for tails and "H" for heads.
+* **DNA Sequence**- A type of base-4 using the characters "A", "C", "G", and "T". Each character provides exactly 2-bits of entropy. This password will contain fully unambiguous characters.
+* **Emoji**- A fun, but possibly dangerous generator, using Unicode characters definid in the Emoji standard. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. This password may or may not contain ambiguous characters, depending on how reliably you can tell similar but distinct emoji from each other. See the further explanation below:
 
-## Emoji
+#### Emoji
 With the rise of Unicode and the UTF-8 standard, and the near ubiquitous popularity of smartphones and mobile devices, having access to non-Latin character sets is becoming easier and easier. As such, password forms are more likely supporting UTF-8 on input to allow Cyrillic, Coptic, Arabic, and East Asian ideographs. So, if Unicode is vastly becoming the norm, why not take advantage of it while having a little fun?
 
 This generator uses the emoji character sets provided by [Google's Noto Emoji fonts](https://www.google.com/get/noto/#emoji-zsye), as that makes it easy for me to support the font in CSS 3, allowing every browser that supports CSS 3 to take advantage of the font and render the glyphs in a standard fashion. The license is also open so that I can redistribute the font without paying royalties, and others can do the same.
 
 I opted for the black-and-white font, as opposed to the color font, to stay consistent with the look and feel of the other generators. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
-
-## Password and Passphrase Usability Table
-This table shows the different properties each password has and where some passwords will work better than others. In order to get the table to fit on the Github page width, I needed to remove the column and row titles, and substitute them for variable assignments. They are as follows:
-
-1. Diceware (English)
-2. Diceware (Beale)
-3. Diceware (Other)
-4. EFF (Short)
-5. EFF (Long)
-6. EFF (Distant)
-7. Bitcoin
-8. Elvish
-9. Klingon
-10. PGP
-11. RockYou
-12. Simpsons
-13. Trump
-14. Bubble Babble
-15. Secret Ninja
-16. Cosby Bebop
-17. Korean K-pop
-18. Base-94
-19. Base-64
-20. Base-32
-21. Base-16
-22. Base-10
-23. Emoji
-
-<ol type="A">
-    <li>Obscure words</li>
-    <li>Less obscure words</li>
-    <li>Common words</li>
-    <li>Non-English language support</li>
-    <li>Verbally unambiguous</li>
-    <li>Visually unambiguous</li>
-    <li>Requires Unicode</li>
-    <li>Average length (un-hyphenated)</li>
-</ol>
-
-| Gen | A | B | C | D | E | F | G |  H  |
-|:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:---:|
-| 1   | ✔️ |   |   |   |   |   |   | 26  |
-| 2   |   | ✔️ |   |   |   |   |   | 25  |
-| 3   |   | ✔️ | ✔️ | ✔️ |   |   | ✔ | var |
-| 4   |   |   | ✔️ |   | ✔ |   |   | 32  |
-| 5   |   |   | ✔️ |   | ✔ |   |   | 42  |
-| 6   |   |   | ✔️ |   | ✔ |   |   | 52  |
-| 7   |   |   | ✔ |   | ✔ |   |   | 38  |
-| 8   |   |   |   | ✔ |   |   | ✔ | 32  |
-| 9   |   |   |   | ✔ |   |   |   | 32  |
-| 10  |   |   | ✔ |   | ✔ |   |   | 61  |
-| 11  | ✔ |   |   |   |   |   |   | 43  |
-| 12  |   | ✔ |   |   |   |   |   | 36  |
-| 13  |   |   | ✔ |   |   |   |   | 40  |
-| 14  | ✔ |   |   |   |   | ✔ |   | 39  |
-| 15  | ✔ |   |   |   |   | ✔ |   | 44  |
-| 16  | ✔ |   |   |   |   | ✔ |   | 60  |
-| 17  | ✔ |   |   |   |   | ✔ |   | 46  |
-| 18  | ✔ |   |   |   |   |   |   | 12  |
-| 19  | ✔ |   |   |   |   |   |   | 13  |
-| 20  | ✔ |   |   |   |   | ✔ |   | 15  |
-| 21  | ✔ |   |   |   |   | ✔ |   | 19  |
-| 22  | ✔ |   |   |   |   | ✔ |   | 23  |
-| 23  | ✔ |   |   |   |   |   | ✔ | 9   |
