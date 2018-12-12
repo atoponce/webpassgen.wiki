@@ -20,12 +20,14 @@ This generator supports all the official lists linked on [diceware.com](http://d
 * HU - Hungarian
 * IT - Italian
 * JP - Japanese (Romaji)
+* LA - Latin
 * MI - Maori
 * NL - Dutch
 * NO - Norwegian
 * PL - Polish
 * PT - Portuguese
 * RU - Russian
+* SK - Slovak
 * SL - Slovenian
 * SV - Swedish
 * TR - Turkish
@@ -38,6 +40,9 @@ They created three word lists:
 * **The long list**- Mimics the Diceware word list with 7,776 entries to be used with 5 fair six-sided dice. The words average a length of around 7 characters per word. Each word provides about 12.9248-bits of entropy.
 * **The short list** (Default)- A shorter word list with 1,296 entries to be used with 4 fair six-sided dice. Each word has a maximum length of 5 characters. Each word provides about 10.3399-bits of entropy.
 * **The distant list**- Another short word list of 1,296 entries, but each word has a minimum [edit distance](https://en.wikipedia.org/wiki/Edit_distance) of three. Each word provides about 10.3399-bits of entropy.
+
+#### Regarding the FANDOM word lists
+In 2018,the EFF [created 4 additional themed word lists](https://www.eff.org/deeplinks/2018/08/dragon-con-diceware) (Game of Thrones, Harry Potter, Star Trek, and Star Wars) with 4,000 unique words each to be used with a d20 die. Unfortunately, the word lists have encoding bugs, [which I fixed](https://gist.github.com/atoponce/241abc6977dffeb6f9d724512e4fa339), but those fixes have not been patched upstream. Further, the lists are lightly themed, so they don't really stand out as themed passphrases, but more as generic English passphrases. So until these concerns are addressed, they won't be added to my generator.
 
 ## Bitcoin (English)
 The [Bitcoin word list](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md) is designed to be a mnemonic code or sentence for [generating deterministic Bitcoin wallets](https://bitcoinbips.org/bip/bip-0039). The list provides 2,048 words which provides exactly 11-bits of entropy per word. The English word list has an edit distance of 4 characters, making it possible for automation systems to autocomplete the words after the first four characters have been typed. The words are also verbally unambiguous, making it desirable for passwords spoken in noisy environments, such as server rooms.
@@ -90,11 +95,8 @@ The pseudowords generator is a cross between unreadable/unpronounceable random s
 ### Secret Ninja
 This generator comes from a [static character-to-string assignment](http://ninjaname.net/) that produces pronounceable Asian-styled words. As such, there are only 26 assignments, providing about 4.7004-bits of entropy per string. There are three strings concatenated together per hyphenated word.
 
-### Cosby Bebop
-I was watching [this YouTube video with Bill Cosby and Stewie](https://www.youtube.com/watch?v=f8uwhgFkTEE) from Family Guy, and about half-way through the skit, Bill Cosby starts using made-up words as part of his routine. I've seen other skits by comedians where they use made-up words to characterize Bill Cosby, so I figured I would create a list of these words, and see how they fell out. There are 32 unique words, providing exactly 5-bits of entropy per word. Unlike the Bubble Babble and Secret Ninja generators, this generator uses both uppercase and lowercase Latin characters.
-
 ### Korean K-pop
-In following with the Bill Cosby Bebop generator, I created a Korean "K-pop" generator that used the 64-most common male and female Korean names, providing exactly 6-bits of entropy per name. I got the list of names from various sites listing common male and female Korean names.
+Initially, I created a "Cosby Bebop" generator, but after his sexual misconduct allegations, trial, and conviction, it was removed. However, in following with the Bill Cosby Bebop generator, I created a Korean "K-pop" generator that used the 64-most common male and female Korean names, providing exactly 6-bits of entropy per name. I got the list of names from various sites listing common male and female Korean names.
 
 ## Random
 These are random strings provided as a last resort for sites or accounting software that have very restrictive password requirements. These passwords will be some of the shortest generated while meeting the same minimum entropy requirement. Because these passwords are not memorable, they should be absolutely stored in a password manager (you should be using one anyway).
