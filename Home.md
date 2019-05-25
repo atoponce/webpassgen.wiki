@@ -89,8 +89,13 @@ This generator was initially built for entertainment purposes, but ended up havi
 ## Pseudowords
 The pseudowords generator is a cross between unreadable/unpronounceable random strings and memorable passphrases. They are pronounceable, even if the words themselves are gibberish. They are generally shorter in practice than passphrases, and longer than pure random strings. The generators are here to show what you can do with random pronounceable strings.
 
+### Apple, Inc.
+Via macOS and iOS, Safari can suggest passwords in HTML form fields for users when registering for services. The passwords are pronounceable pseudowords using syllables with the structure of "consonant-vowel-consonant". Three hyphenated words of two syllables each are generated, where one character is randomly capitalized, and another character is replaced with a digit on a word boundary. This ensures that every password has 16 lowercase alphabetic characters, 1 uppercase alphabetic character, 1 digit, and 2 hyphens. Thus, this password structure should meet the bare minimum requirements for most services with strict password requirements.
+
+See [my Twitter thread breaking down the password structure](https://twitter.com/AaronToponce/status/1131406726069084160) and analyzing its security. Each "word" provides roughly 24-bits of entropy (it changes as more words are appended), so a two pseudoword password only provides about 48-bits of entropy, which is too low for this generator, as the minimum is 55-bits. Three words provide about 72-bits of entropy, and four words provide about 95-bits of entropy, which is why you'll only see 3-word and 4-word passwords with this generator here.
+
 ### Bubble Babble
-[Bubble Babble is a hexadecimal encoder](http://www.wiki.yak.net/589), with builtin checksumming, initially created Antti Huima, and implemented in the original proprietary SSH tool (not the one by the OpenSSH developers). Part of the specification is that every encoded string begins and ends with "x". However, rather than encode data from the RNG, it is randomly generating 5-characters words in the syntax of "<consonant><vowel><consonant><vowel><consonant>". As such, each 5-character word, except for the end points, provides 21*5*21*5*21=231,525 unique combinations, or about 17.8208-bits of entropy. The end points are in the syntax of "x<vowel><consonant><vowel><consonant>" or "<consonant><vowel><consonant><vowel>x, which is about 21*5*21*5=11,025 unique combinations, or about 13.4285-bits of entropy.
+[Bubble Babble is a hexadecimal encoder](http://www.wiki.yak.net/589), with builtin checksumming, initially created Antti Huima, and implemented in the original proprietary SSH tool (not the one by the OpenSSH developers). Part of the specification is that every encoded string begins and ends with "x". However, rather than encode data from the RNG, it is randomly generating 5-characters words in the syntax of "<consonant><vowel><consonant><vowel><consonant>". As such, each 5-character word, except for the end points, provides 21\*5\*21\*5\*21=231,525 unique combinations, or about 17.8208-bits of entropy. The end points are in the syntax of "x<vowel><consonant><vowel><consonant>" or "<consonant><vowel><consonant><vowel>x, which is about 21*5*21*5=11,025 unique combinations, or about 13.4285-bits of entropy.
 
 ### Secret Ninja
 This generator comes from a [static character-to-string assignment](http://ninjaname.net/) that produces pronounceable Asian-styled words. As such, there are only 26 assignments, providing about 4.7004-bits of entropy per string. There are three strings concatenated together per hyphenated word.
@@ -101,6 +106,9 @@ Initially, I created a "Cosby Bebop" generator, but after his sexual misconduct 
 ## Random
 These are random strings provided as a last resort for sites or accounting software that have very restrictive password requirements. These passwords will be some of the shortest generated while meeting the same minimum entropy requirement. Because these passwords are not memorable, they should be absolutely stored in a password manager (you should be using one anyway).
 
+There are two groupings of passwords here: 7-bit graphical ASCII characters and non-ASCII Unicode.
+
+### ASCII
 * **Base-94**- Uses all graphical U.S. ASCII characters (does not include horizontal space). Each character provides about 6.5546-bits of entropy. This password will contain ambiguous characters.
 * **Base-85**- This is also defined as [Ascii85](https://en.wikipedia.org/wiki/Ascii85). Each character provides about 6.4094-bits of entropy. This password will contain ambiguous characters.
 * **Base-64 (+/)**- Uses all digits, lowercase, and uppercase Latin characters, and the "+" and "/". Each character provides exactly 6-bits of entropy. This password will contain ambiguous characters.
@@ -117,11 +125,21 @@ These are random strings provided as a last resort for sites or accounting softw
 * **Base-2**- Uses only digits 0 and 1. Useful for random binary strings in examples or documentation. Each digit provides exactly 1-bit of entropy. This password will contain fully unambiguous characters.
 * **Coin Flips**- An alternate base-2 system with "T" for tails and "H" for heads.
 * **DNA Sequence**- A type of base-4 using the characters "A", "C", "G", and "T". Each character provides exactly 2-bits of entropy. This password will contain fully unambiguous characters.
-* **Emoji**- A fun, but possibly dangerous generator, using Unicode characters definid in the Emoji standard. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. This password may or may not contain ambiguous characters, depending on how reliably you can tell similar but distinct emoji from each other. See the further explanation below:
+
+### Unicode
+**BEWARE USING UNICODE FOR PASSWORDS**. The point of using Unicode for passwords is almost entirely for research and testing. As the Internet has globally connected all of us, as a service provider and developer, these passwords can be used for testing Unicode support in your platform. As and end user, they really should not be used.
+
+* **Base-256**- This character set uses the [Latin Extended Additional \(U1E00\)](https://unicode.org/charts/PDF/U1E00.pdf) (PDF) Unicode standard. There are exactly 256 characters in this character set, providing exactly 8-bits of entropy per character. Each character is three bytes wide.
+
+* **Base-256 (Braille)**- This character set uses all 256 printable [Braille Patterns \(U2800\)](https://unicode.org/charts/PDF/U2800.pdf) (PDF) from Unicode, including the horizontal whitespace. As such, this also provides exactly 8-bits of entropy per character, and each character is three bytes wide.
+
+* **Base-188 (ISO 8859-1)**-  This is the full 8-bit ASCII table, with control characters and whitespace removed. As such, the original 94 graphical 7-bit ASCII characters are included, as well and the 94 graphical ASCII characters as defined by [ISO 8859-1](https://en.wikipedia.org/wiki/ISO/IEC_8859-1) which differs from Windows-1252. This can be used as a base point for language testing, including Spanish, Italian, and Portuguese, among at least 30 others. With 188 unique characters, this provides about 7.5546-bits per character.
+
+* **Emoji**- A fun, but possibly dangerous generator, using Unicode characters defined in the Emoji standard. This password may or may not contain ambiguous characters, depending on how reliably you can tell similar but distinct emoji from each other. See the further explanation below:
 
 #### Emoji
 With the rise of Unicode and the UTF-8 standard, and the near ubiquitous popularity of smartphones and mobile devices, having access to non-Latin character sets is becoming easier and easier. As such, password forms are more likely supporting UTF-8 on input to allow Cyrillic, Coptic, Arabic, and East Asian ideographs. So, if Unicode is vastly becoming the norm, why not take advantage of it while having a little fun?
 
-This generator uses the emoji character sets provided by [Google's Noto Emoji fonts](https://www.google.com/get/noto/#emoji-zsye), as that makes it easy for me to support the font in CSS 3, allowing every browser that supports CSS 3 to take advantage of the font and render the glyphs in a standard fashion. The license is also open so that I can redistribute the font without paying royalties, and others can do the same.
+This generator uses the emoji character sets provided by [Twemoji](https://github.com/twitter/twemoji). Unfortunately, only Firefox will render the emoji characters in color, while Chrome and other browsers render it in black-and-white. However, even though some emoji characters may be visually ambiguous in black-and-white, the code points are still unique.
 
-I opted for the black-and-white font, as opposed to the color font, to stay consistent with the look and feel of the other generators. There are 881 emoji glyphs provided by that font, yielding about 9.7830-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
+There are 2,403 emoji glyphs provided by that font, yielding about 11.2306-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
