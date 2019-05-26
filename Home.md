@@ -142,4 +142,4 @@ With the rise of Unicode and the UTF-8 standard, and the near ubiquitous popular
 
 This generator uses the emoji character sets provided by [Twemoji](https://github.com/twitter/twemoji). Unfortunately, only Firefox will render the emoji characters in color, while Chrome and other browsers render it in black-and-white. However, even though some emoji characters may be visually ambiguous in black-and-white, the code points are still unique.
 
-There are 2,403 emoji glyphs provided by that font, yielding about 11.2306-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
+There are 2,998 emoji glyphs provided by that font, yielding about 11.5497-bits per glyph. One side-effect, is that even though there is a character count in the generator box, each glyph may be more than 1 byte, so some input forms may count that glyph as more than 1 character. Regardless, the minimum entropy is met, so the emoji password is still secure.
