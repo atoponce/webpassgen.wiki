@@ -2,35 +2,37 @@
 I set out to create the most extensive password generator out there, covering every possible situation while providing a clean UX without a lot of options, knobs, and buttons to confuse the user, and make the passwords less secure.
 
 ## Diceware
-This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of Oct 26, 2017, the support list is as follows:
+This generator supports all the official lists linked on [diceware.com](http://diceware.com). Every word list is 7,776 entries meant to be used with 5 fair six-sided dice. Each word provides about 12.9248-bits of entropy. As of July 20, 2022, the support list is as follows:
 
-* BG - Bulgarian (May contain errors- OCR scan from images in PDF)
-* CA - Catalan (UTF-8)
-* CN - Chinese (Non-Wubi list) 
-* CZ - Czech
-* DA - Danish
-* DE - German
-* EN - English (the original list- Default)
-* EN - Alan Beale's alternate list
-* EO - Esperanto
-* ES - Spanish
-* EU - Basque (Euskara)
-* FI - Finnish
-* FR - French
-* HU - Hungarian
-* IT - Italian
-* JP - Japanese (Romaji)
-* LA - Latin
-* MI - Maori
-* NL - Dutch
-* NO - Norwegian
-* PL - Polish
-* PT - Portuguese
-* RU - Russian
-* SK - Slovak
-* SL - Slovenian
-* SV - Swedish
-* TR - Turkish
+- BG: Bulgarian (Assen Vassilev's list)
+- CA: Catalan
+- CN: Chinese (Pinyin input)
+- CZ: Czech
+- DA: Danish
+- DE: German
+- EL: Greek
+- EN: English (3 options: 8k word list, Alan Beale alternate list, Natural Language Passphrases list)
+- EO: Esperanto
+- ES: Spanish
+- ET: Estonian
+- EU: Basque (Euskara)
+- FI: Finnish
+- HU: Hungarian
+- IT: Italian
+- IW: Hebrew
+- JP: Japanese (Romanji)
+- LA: Latin
+- MI: Maori
+- NL: Dutch
+- NO: Norwegian
+- PL: Polish
+- PT: Portuguese
+- RO: Romanian
+- RU: Russian
+- SK: Slovak
+- SL: Slovenian
+- SV: Swedish
+- TR: Turkish
 
 ## EFF
 In the middle of 2016, the Electronic Frontier Foundation [created their own Diceware lists](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) that use more frequently used English words that are easier to remember and type than the original Diceware word list.
@@ -44,19 +46,39 @@ They created three word lists:
 #### Regarding the FANDOM word lists
 In 2018,the EFF [created 4 additional themed word lists](https://www.eff.org/deeplinks/2018/08/dragon-con-diceware) (Game of Thrones, Harry Potter, Star Trek, and Star Wars) with 4,000 unique words each to be used with a d20 die. Unfortunately, the word lists have encoding bugs, [which I fixed](https://gist.github.com/atoponce/241abc6977dffeb6f9d724512e4fa339), but those fixes have not been patched upstream. Further, the lists are lightly themed, so they don't really stand out as themed passphrases, but more as generic English passphrases. So until these concerns are addressed, they won't be added to my generator.
 
-## Bitcoin (English)
-The [Bitcoin word list](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md) is designed to be a mnemonic code or sentence for [generating deterministic Bitcoin wallets](https://bitcoinbips.org/bip/bip-0039). The list provides 2,048 words which provides exactly 11-bits of entropy per word. The English word list has an edit distance of 4 characters, making it possible for automation systems to autocomplete the words after the first four characters have been typed. The words are also verbally unambiguous, making it desirable for passwords spoken in noisy environments, such as server rooms.
+## Cryptocurrency
+### Bitcoin (English)
+The [Bitcoin word list](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md) is designed to be a mnemonic code or sentence for [generating deterministic Bitcoin wallets](https://bitcoinbips.org/bip/bip-0039). The list provides 2,048 words which provides exactly 11-bits of entropy per word. The English word list has an edit distance of 4 characters, making it possible for automation systems to autocomplete the words after the first four characters have been typed. The words are also verbally unambiguous, making it desirable for passwords spoken in noisy environments, such as server rooms. Every generated passphrase has a check word calculated via SHA-256 per the BIP-0039 proposal.
 
-As of Aug 9, 2017, the supported list is as follows:
+As of July 20, 2022, the supported list is as follows:
 
-* English (default)
-* Japanese (Hiragana)
-* Korean (Hangul)
-* Spanish
-* Chinese (Simplified)
-* Chinese (Traditional)
-* French
-* Italian
+* CN: Chinese (Simplified and Traditional)
+* CZ: Czech
+* EN: English (default)
+* ES: Spanish
+* FR: French
+* IT: Italian
+* JP: Japanese (Hiragana)
+* KO: Korean (Hangul)
+* PT: Portuguese
+
+### Monero (English)
+The [Monero word lists](https://github.com/monero-project/monero/tree/master/src/mnemonics) are designed to be a mnemonic code or sentence for generating deterministic Monero wallets. The list provides 1,626 words which provides approximately 10.667 bits of entropy per word. Every generated passphrase has a check word calculated via CRC32 per the repository.
+
+As of July 20, 2022, the supported list is as follows:
+
+* CN: Chinese
+* DE: German
+* EN: English
+* EO: Esperanto
+* ES: Spanish
+* FR: French
+* IT: Italian
+* JBO: Lojban
+* JP: Japanese (Hiragana)
+* NL: Dutch
+* PT: Portuguese
+* RU: Russian
 
 ## Alternate
 This is a personal collection of lists of miscellaneous word lists of varying size and purposes for each list. The current list is as follows:
