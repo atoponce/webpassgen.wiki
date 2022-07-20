@@ -44,7 +44,7 @@ They created three word lists:
 * **The distant list**- Another short word list of 1,296 entries, but each word has a minimum [edit distance](https://en.wikipedia.org/wiki/Edit_distance) of three. Each word provides about 10.3399-bits of entropy.
 
 #### Regarding the FANDOM word lists
-In 2018,the EFF [created 4 additional themed word lists](https://www.eff.org/deeplinks/2018/08/dragon-con-diceware) (Game of Thrones, Harry Potter, Star Trek, and Star Wars) with 4,000 unique words each to be used with a d20 die. Unfortunately, the word lists have encoding bugs, [which I fixed](https://gist.github.com/atoponce/241abc6977dffeb6f9d724512e4fa339), but those fixes have not been patched upstream. Further, the lists are lightly themed, so they don't really stand out as themed passphrases, but more as generic English passphrases. So until these concerns are addressed, they won't be added to my generator.
+In 2018, the EFF [created 4 additional themed word lists](https://www.eff.org/deeplinks/2018/08/dragon-con-diceware) (Game of Thrones, Harry Potter, Star Trek, and Star Wars) with 4,000 unique words each to be used with a d20 die. Unfortunately, the word lists have encoding bugs, [which I fixed](https://gist.github.com/atoponce/241abc6977dffeb6f9d724512e4fa339), but those fixes have not been patched upstream. Further, the lists are lightly themed, so they don't really stand out as themed passphrases, but more as generic English passphrases. They are under the "Unofficial" option group in the drop-down menu.
 
 ## Cryptocurrency
 ### Bitcoin (English)
@@ -62,7 +62,7 @@ As of July 20, 2022, the supported list is as follows:
 * KO: Korean (Hangul)
 * PT: Portuguese
 
-### Monero (English)
+### Monero
 The [Monero word lists](https://github.com/monero-project/monero/tree/master/src/mnemonics) are designed to be a mnemonic code or sentence for generating deterministic Monero wallets. The list provides 1,626 words which provides approximately 10.667 bits of entropy per word. Every generated passphrase has a check word calculated via CRC32 per the repository.
 
 As of July 20, 2022, the supported list is as follows:
